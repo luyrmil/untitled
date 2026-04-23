@@ -1,0 +1,200 @@
+import { useState } from “react”;
+
+const tabs = [
+{ id: 1, label: “탭1”, icon: “⊞” },
+{ id: 2, label: “탭2”, icon: “♡” },
+{ id: “home”, label: “Home”, icon: “⌂”, isHome: true },
+{ id: 3, label: “탭3”, icon: “◎” },
+{ id: 4, label: “탭4”, icon: “☰” },
+];
+
+const pageContent = {
+1:    { title: “탭 1”, bg: “#f0f4ff” },
+2:    { title: “탭 2”, bg: “#fff0f5” },
+home: { title: “Home”, bg: “#f5fff0” },
+3:    { title: “탭 3”, bg: “#fffdf0” },
+4:    { title: “탭 4”, bg: “#f5f0ff” },
+};
+
+export default function AppShell() {
+const [activeTab, setActiveTab] = useState(“home”);
+const page = pageContent[activeTab];
+
+return (
+<div style={{
+display: “flex”,
+justifyContent: “center”,
+alignItems: “center”,
+minHeight: “100vh”,
+background: “#e8e8e8”,
+fontFamily: “‘Pretendard’, ‘Apple SD Gothic Neo’, sans-serif”,
+}}>
+{/* Phone Frame */}
+<div style={{
+width: 390,
+height: 780,
+background: “#fff”,
+borderRadius: 48,
+boxShadow: “0 30px 80px rgba(0,0,0,0.25), inset 0 0 0 1px rgba(0,0,0,0.08)”,
+display: “flex”,
+flexDirection: “column”,
+overflow: “hidden”,
+position: “relative”,
+}}>
+{/* Status Bar */}
+<div style={{
+height: 50,
+background: page.bg,
+display: “flex”,
+alignItems: “center”,
+justifyContent: “space-between”,
+padding: “0 24px”,
+fontSize: 13,
+fontWeight: 600,
+color: “#333”,
+transition: “background 0.3s ease”,
+}}>
+<span>9:41</span>
+<div style={{ display: “flex”, gap: 6, alignItems: “center” }}>
+<span>●●●</span>
+<span>WiFi</span>
+<span>🔋</span>
+</div>
+</div>
+
+```
+    {/* Content Area */}
+    <div style={{
+      flex: 1,
+      background: page.bg,
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      transition: "background 0.3s ease",
+      gap: 12,
+    }}>
+      <div style={{
+        width: 72,
+        height: 72,
+        borderRadius: 20,
+        background: "rgba(0,0,0,0.08)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontSize: 32,
+      }}>
+        {tabs.find(t => t.id === activeTab)?.icon}
+      </div>
+      <p style={{
+        fontSize: 22,
+        fontWeight: 700,
+        color: "#1a1a1a",
+        margin: 0,
+      }}>
+        {page.title}
+      </p>
+      <p style={{
+        fontSize: 14,
+        color: "#999",
+        margin: 0,
+      }}>
+        여기에 콘텐츠가 들어갑니다
+      </p>
+    </div>
+
+    {/* Bottom Tab Bar */}
+    <div style={{
+      height: 82,
+      background: "rgba(255,255,255,0.9)",
+      backdropFilter: "blur(20px)",
+      borderTop: "1px solid rgba(0,0,0,0.07)",
+      display: "flex",
+      alignItems: "center",
+      paddingBottom: 8,
+    }}>
+      {tabs.map((tab) => {
+        const isActive = activeTab === tab.id;
+        const isHome = tab.isHome;
+
+        return (
+          <button
+            key={tab.id}
+            onClick={() => setActiveTab(tab.id)}
+            style={{
+              flex: 1,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 4,
+              border: "none",
+              background: "transparent",
+              cursor: "pointer",
+              padding: 0,
+              height: "100%",
+              position: "relative",
+            }}
+          >
+            {/* Home button special style */}
+            {isHome ? (
+              <div style={{
+                width: 52,
+                height: 52,
+                borderRadius: 16,
+                background: isActive
+                  ? "linear-gradient(135deg, #1a1a1a 0%, #444 100%)"
+                  : "linear-gradient(135deg, #e0e0e0 0%, #c8c8c8 100%)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: 22,
+                boxShadow: isActive
+                  ? "0 4px 16px rgba(0,0,0,0.3)"
+                  : "0 2px 8px rgba(0,0,0,0.1)",
+                transition: "all 0.2s ease",
+                transform: isActive ? "scale(1.05)" : "scale(1)",
+              }}>
+                {tab.icon}
+              </div>
+            ) : (
+              <>
+                <div style={{
+                  fontSize: 22,
+                  transition: "transform 0.2s ease",
+                  transform: isActive ? "scale(1.15)" : "scale(1)",
+                  filter: isActive ? "none" : "grayscale(1) opacity(0.4)",
+                }}>
+                  {tab.icon}
+                </div>
+                <span style={{
+                  fontSize: 11,
+                  fontWeight: isActive ? 700 : 400,
+                  color: isActive ? "#1a1a1a" : "#aaa",
+                  transition: "color 0.2s ease",
+                }}>
+                  {tab.label}
+                </span>
+              </>
+            )}
+            {/* Active dot */}
+            {!isHome && isActive && (
+              <div style={{
+                position: "absolute",
+                bottom: 4,
+                width: 4,
+                height: 4,
+                borderRadius: "50%",
+                background: "#1a1a1a",
+              }} />
+            )}
+          </button>
+        );
+      })}
+    </div>
+  </div>
+</div>
+```
+
+);
+}
